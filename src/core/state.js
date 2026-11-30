@@ -10,6 +10,7 @@ export const state = {
   phoneInstance: null,
 
   utmParams: {},
+  consentDate: "",
   hubspotUtk: null,
   userIp: null,
 

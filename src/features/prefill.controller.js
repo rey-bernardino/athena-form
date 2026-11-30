@@ -106,8 +106,22 @@ export function createPrefillController({
     return `${month}/${day}/${now.getFullYear()}`;
   }
 
-  // MM/DD/YYYY in the visitor's own local time, stamped once on page load.
-  function applyConsentDateFields() {
+  function writeHiddenField(fieldName, value) {
+    let $field = $(`[name="${fieldName}"]`);
+
+    if (!$field.length) {
+      $field = $("<input>", { type: "hidden", name: fieldName });
+      $("#athn_form").append($field);
+    }
+
+    $field.val(value);
+    $field.attr("value", value);
+  }
+
+  // MM/DD/YYYY in the visitor's own local time, captured once on page load.
+  // Fields listed in requiresChecked only carry it while their checkbox is
+  // checked; syncConsentDateFields re-runs on every checkbox change.
+  function syncConsentDateFields() {
     const consentConfig = config.consentDateFields || {};
 
     if (consentConfig.enabled === false) return;
@@ -115,18 +129,18 @@ export function createPrefillController({
     const names = consentConfig.names || [];
     if (!names.length) return;
 
-    const today = getTodayDate();
+    state.consentDate ||= getTodayDate();
+
+    const requiresChecked = consentConfig.requiresChecked || {};
 
     names.forEach((fieldName) => {
-      let $field = $(`[name="${fieldName}"]`);
+      const checkboxName = requiresChecked[fieldName];
 
-      if (!$field.length) {
-        $field = $("<input>", { type: "hidden", name: fieldName });
-        $("#athn_form").append($field);
-      }
+      const isAllowed =
+        !checkboxName ||
+        $(`input[type="checkbox"][name="${checkboxName}"]:checked`).length > 0;
 
-      $field.val(today);
-      $field.attr("value", today);
+      writeHiddenField(fieldName, isAllowed ? state.consentDate : "");
     });
   }
 
@@ -219,7 +233,7 @@ export function createPrefillController({
   function init() {
     updateUTMS();
     applyPrefillSteps();
-    applyConsentDateFields();
+    syncConsentDateFields();
   }
 
   return {
@@ -229,6 +243,6 @@ export function createPrefillController({
     getPrefillPairs,
     applyParamsToFields,
     applyGa4Fields,
-    applyConsentDateFields,
+    syncConsentDateFields,
   };
 }

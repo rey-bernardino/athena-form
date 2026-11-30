@@ -38,8 +38,11 @@ export const FORM_CONFIG = {
     }
   ],
 
+  // Fields that may be left blank / unchecked. Covers text inputs, consent
+  // checkboxes and checkbox groups.
   optionalBlankFields: [
-    "hbform_q18_extrahelp_secondary"
+    "hbform_q18_extrahelp_secondary",
+    "optin_email",
   ],
 
   // Hidden fields stamped on page load with the visitor's local date as
@@ -52,6 +55,12 @@ export const FORM_CONFIG = {
       "optin_email_dateconsented",
       "optinholder_emailandsms_dateconsented",
     ],
+    // Date field -> checkbox it depends on. The date is blank while that
+    // checkbox is unchecked (or missing from the page) and refilled when it
+    // is checked.
+    requiresChecked: {
+      optin_email_dateconsented: "optin_email",
+    },
   },
 
   progressSteps: [
@@ -423,8 +432,8 @@ export const FORM_CONFIG = {
     outputVersionField: "leadformversion",
 
     formVersion: "Transition 1.0.5",
-    formEffectivityDate: "2026-11-25",
-    formVersionContext: "Stamp consent date fields on page load",
+    formEffectivityDate: "2026-12-01",
+    formVersionContext: "Consent date fields on page load + optional optin_email",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",

@@ -136,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 branching,
                 visibility,
                 attribution,
+                prefill,
             });
 
             startSystemLoops();

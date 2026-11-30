@@ -9,6 +9,7 @@ export function bindEvents({
     branching,
     visibility,
     attribution,
+    prefill,
 }) {
     function getFieldValues(fieldName) {
         const $checkedBoxes = $(`input[type="checkbox"][for="${fieldName}"]:checked`);
@@ -245,6 +246,9 @@ export function bindEvents({
 
         const identifier = $(this).attr("for");
         syncConditionalFields(identifier);
+
+        // Consent dates follow their checkbox (e.g. optin_email).
+        prefill?.syncConsentDateFields?.();
 
         updateValidationForElement(this);
     });
