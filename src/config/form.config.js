@@ -24,6 +24,7 @@ export const FORM_CONFIG = {
     "info",
     "loading_chili",
     "calendar",
+    "waitlist",
     "success",
     "error",
     "closed",
@@ -66,6 +67,7 @@ export const FORM_CONFIG = {
     "email",
     "info",
     "calendar",
+    "waitlist",
     "success",
   ],
 
@@ -75,6 +77,7 @@ export const FORM_CONFIG = {
     "email",
     "info",
     "calendar",
+    "waitlist",
     "loading_chili",
     "success",
   ],
@@ -100,10 +103,28 @@ export const FORM_CONFIG = {
     "email",
     "loading_chili",
     "calendar",
+    "waitlist",
     "success",
     "error",
     "closed",
   ],
+
+  // Mida test: when the global below equals value, the lead is still posted
+  // to HubSpot but lands on the waitlist step instead of ChiliPiper booking.
+  // Mida sets the global; for a manual test run
+  //   window.mida_branch_101226 = "1";
+  // in the console before submitting. utmContentField records which path ran.
+  waitlist: {
+    enabled: true,
+    globalName: "mida_branch_101226",
+    value: "1",
+    step: "waitlist",
+    utmContentField: "utm_content",
+    utmContentValues: {
+      waitlisted: "waitlisted",
+      regular: "regular",
+    },
+  },
 
   redirectUrls: {
     bannedCountry: "https://jobs.athena.com",
@@ -410,9 +431,9 @@ export const FORM_CONFIG = {
     outputJsonField: "leadformjson",
     outputVersionField: "leadformversion",
 
-    formVersion: "Transition 1.0.4",
-    formEffectivityDate: "2026-10-27",
-    formVersionContext: "Show progress bar on step 7",
+    formVersion: "Transition 1.0.4-midatest02",
+    formEffectivityDate: "2026-12-10",
+    formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",

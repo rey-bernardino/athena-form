@@ -80,6 +80,43 @@ export function createSubmissionController({
     return scoringResult?.tier === "tier_3";
   }
 
+  // Read at submit, so a Mida global set after page load still counts.
+  function isWaitlisted() {
+    const waitlistConfig = config.waitlist || {};
+
+    if (waitlistConfig.enabled === false) return false;
+    if (!waitlistConfig.globalName) return false;
+
+    const globalValue = window[waitlistConfig.globalName];
+
+    if (globalValue === undefined || globalValue === null) return false;
+
+    return String(globalValue).trim() === String(waitlistConfig.value);
+  }
+
+  function setWaitlistField(waitlisted) {
+    const waitlistConfig = config.waitlist || {};
+    const fieldName = waitlistConfig.utmContentField;
+
+    if (waitlistConfig.enabled === false || !fieldName) return;
+
+    const value = waitlisted
+      ? waitlistConfig.utmContentValues?.waitlisted
+      : waitlistConfig.utmContentValues?.regular;
+
+    if (!value) return;
+
+    let $field = $(`[name="${fieldName}"]`);
+
+    if (!$field.length) {
+      $field = $("<input>", { type: "hidden", name: fieldName });
+      $("#athn_form").append($field);
+    }
+
+    $field.val(value);
+    $field.attr("value", value);
+  }
+
   async function submit() {
     if (state.isSubmitting) return;
 
@@ -143,12 +180,26 @@ export function createSubmissionController({
         return;
       }
 
+      const waitlisted = isWaitlisted();
+      setWaitlistField(waitlisted);
+
       if (formSchema?.writeSnapshot) {
         formSchema.writeSnapshot();
       }
 
       const payload = hubspot.buildSubmissionPayload();
       await hubspot.submitForm(payload);
+
+      // Mida waitlist test: HubSpot has the lead, skip ChiliPiper booking.
+      if (waitlisted) {
+        animations.toggleBackButton("hide");
+
+        attribution.fire(config.waitlist?.step || "waitlist");
+
+        steps.switchToStep(config.waitlist?.step || "waitlist");
+
+        return;
+      }
 
       // If tier 3, HubSpot already received the submission.
       // Now stop the ChiliPiper flow and show the custom message.
