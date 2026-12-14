@@ -130,10 +130,15 @@ export const FORM_CONFIG = {
     bannedCountry: "https://jobs.athena.com",
   },
 
+  // Numbered branches. Answering a rule's step sets the active branch(es);
+  // a step with [branches="2"] only shows while branch 2 is active, and every
+  // [branches] step is skipped until a rule has run. Steps without the
+  // attribute always show.
   branching: {
-    enabled: false,
+    enabled: true,
 
     rules: {
+      // Q1 "no" -> branch 2 (shows e.g. step "3-branch-2"); yes -> branch 1.
       "1": {
         field: "hbform_q1_worked_with_an_assistant",
         fallbackBranch: ["1"],
@@ -142,18 +147,6 @@ export const FORM_CONFIG = {
           "yes_but_not_currently": ["1"],
           "yes_i_have_one_now": ["1"],
           "no_never": ["2"],
-        },
-
-      },
-      "2": {
-        field: "hbform_q2_current_workload",
-        fallbackBranch: ["1"],
-
-        map: {
-          "overloaded": ["2", "3"],
-          "constantly_firefighting": ["3"],
-          "manageable": ["2", "3"],
-          "busy_but_under_control": ["2", "3"],
         },
 
       },
