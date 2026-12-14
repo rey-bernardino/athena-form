@@ -117,6 +117,23 @@ export function createSubmissionController({
     $field.attr("value", value);
   }
 
+  // Personalizes post-submit steps. .text() so the name is never parsed as
+  // HTML; a blank name leaves the Webflow default text in place.
+  function setFirstNameDisplay() {
+    const displayConfig = config.firstNameDisplay || {};
+
+    if (displayConfig.enabled === false) return;
+    if (!displayConfig.selector || !displayConfig.field) return;
+
+    const firstName = String(
+      $(`[name="${displayConfig.field}"]`).first().val() || ""
+    ).trim();
+
+    if (!firstName) return;
+
+    $(displayConfig.selector).text(firstName);
+  }
+
   async function submit() {
     if (state.isSubmitting) return;
 
@@ -159,6 +176,8 @@ export function createSubmissionController({
 
       animations.toggleContinueButton("hide", currentStep);
       animations.toggleBackButton("hide");
+
+      setFirstNameDisplay();
 
       steps.switchToStep("loading_chili");
 

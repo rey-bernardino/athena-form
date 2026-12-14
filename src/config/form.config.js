@@ -109,6 +109,15 @@ export const FORM_CONFIG = {
     "closed",
   ],
 
+  // On submit, the first name from the form is written into every element
+  // matching selector (e.g. <span id="c_first_name"> on the waitlist or
+  // success step). [id=...] so duplicate ids across steps all get filled.
+  firstNameDisplay: {
+    enabled: true,
+    selector: '[id="c_first_name"]',
+    field: "firstname",
+  },
+
   // Mida test: when the global below equals value, the lead is still posted
   // to HubSpot but lands on the waitlist step instead of ChiliPiper booking.
   // Mida sets the global; for a manual test run
@@ -432,8 +441,8 @@ export const FORM_CONFIG = {
     outputVersionField: "leadformversion",
 
     formVersion: "Transition 1.0.4-midatest02",
-    formEffectivityDate: "2026-12-10",
-    formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper",
+    formEffectivityDate: "2026-12-15",
+    formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper + first name in #c_first_name",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",
