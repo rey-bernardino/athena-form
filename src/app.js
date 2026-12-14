@@ -43,9 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
         animations,
     });
 
+    const visibility = createVisibilityController({
+        state,
+        config: FORM_CONFIG,
+    });
+
     const branching = createBranchController({
         state,
         config: FORM_CONFIG,
+        visibility,
     });
 
     const validation = createValidationService({
@@ -56,11 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const phone = createPhoneService({
         state,
-    });
-
-    const visibility = createVisibilityController({
-        state,
-        config: FORM_CONFIG,
     });
 
     const fieldRenderer = createFieldRenderer();

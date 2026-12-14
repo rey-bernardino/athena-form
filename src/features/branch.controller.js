@@ -3,6 +3,7 @@
 export function createBranchController({
   state,
   config,
+  visibility,
 }) {
   function normalizeBranch(value) {
     if (value === null || value === undefined) return null;
@@ -64,6 +65,26 @@ export function createBranchController({
     });
   }
 
+  // Mirror the active branches into visibility flags ("branch-2", ...) so
+  // non-step elements can follow them with data-athena-show="branch-2".
+  function syncBranchFlags() {
+    const prefix = config.branching?.flagPrefix;
+
+    if (!prefix || !visibility) return;
+
+    const activeFlags = (state.currentBranches || []).map(
+      (branch) => `${prefix}${branch}`
+    );
+
+    (state.visibilityFlags || [])
+      .filter((flag) => flag.startsWith(prefix) && !activeFlags.includes(flag))
+      .forEach((flag) => visibility?.disable?.(flag, { apply: false }));
+
+    activeFlags.forEach((flag) => visibility?.enable?.(flag, { apply: false }));
+
+    visibility?.apply?.();
+  }
+
   function setBranch(branchId) {
     const normalizedBranches = normalizeBranches(branchId);
 
@@ -73,6 +94,7 @@ export function createBranchController({
     state.currentBranch = normalizedBranches[0] || null;
 
     applyBranchVisibility();
+    syncBranchFlags();
 
     return normalizedBranches;
   }
@@ -149,6 +171,7 @@ export function createBranchController({
     state.currentBranch = null;
     state.currentBranches = [];
     applyBranchVisibility();
+    syncBranchFlags();
   }
 
   function init() {

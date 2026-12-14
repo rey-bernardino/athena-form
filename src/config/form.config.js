@@ -138,6 +138,10 @@ export const FORM_CONFIG = {
   branching: {
     enabled: true,
 
+    // Each active branch also turns on a visibility flag "<prefix><branch>",
+    // so any element can follow it: data-athena-show="branch-2".
+    flagPrefix: "branch-",
+
     rules: {
       // Q1 "no" -> branch 2 (shows steps "3-branch-2", "7-branch-2"); yes -> branch 1.
       "1": {
