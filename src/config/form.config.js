@@ -65,6 +65,7 @@ export const FORM_CONFIG = {
 
   progressSteps: [
     "7",
+    "7-branch-2",
     "8",
     "v3-6",
     "9",
@@ -138,7 +139,7 @@ export const FORM_CONFIG = {
     enabled: true,
 
     rules: {
-      // Q1 "no" -> branch 2 (shows e.g. step "3-branch-2"); yes -> branch 1.
+      // Q1 "no" -> branch 2 (shows steps "3-branch-2", "7-branch-2"); yes -> branch 1.
       "1": {
         field: "hbform_q1_worked_with_an_assistant",
         fallbackBranch: ["1"],
