@@ -72,7 +72,9 @@ export const FORM_CONFIG = {
   ],
 
   optionalBlankFields: [
-    "hbform_q18_extrahelp_secondary"
+    "hbform_q18_extrahelp_secondary",
+    "optin_email",
+    "optin_sms",
   ],
 
   // Fields written once the form finishes initializing, after the HubSpot-driven
@@ -388,9 +390,9 @@ export const FORM_CONFIG = {
     outputJsonField: "leadformjson",
     outputVersionField: "leadformversion",
 
-    formVersion: "All In Bare Form",
-    formEffectivityDate: "2026-08-19",
-    formVersionContext: "Initial",
+    formVersion: "All In Bare Form 1.0.1",
+    formEffectivityDate: "2026-12-17",
+    formVersionContext: "Optional optin_email/optin_sms consent checkboxes",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",
