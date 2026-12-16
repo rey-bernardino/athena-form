@@ -49,8 +49,11 @@ export const FORM_CONFIG = {
   // Hidden fields stamped on page load with the visitor's local date as
   // MM/DD/YYYY. Any input missing from the Webflow markup is created on
   // #athn_form so it still posts.
+  //
+  // Off for msignupnow: nothing is stamped, nothing is created, and any
+  // *_dateconsented inputs already in the markup post as they are (blank).
   consentDateFields: {
-    enabled: true,
+    enabled: false,
     names: [
       "optin_sms_dateconsented",
       "optin_email_dateconsented",
