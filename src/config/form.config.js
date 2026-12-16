@@ -164,8 +164,14 @@ export const FORM_CONFIG = {
 
   // Stamped at submit with the visitor's local date as MM/DD/YYYY. The input
   // is created on #athn_form if the Webflow markup does not carry it.
+  //
+  // Off for the All In form, matching msignupnow: nothing is stamped and
+  // nothing is created. allin-signup does carry optin_email_dateconsented in
+  // its markup, so that input still posts, blank. It has to be off now that
+  // optin_email is optional, or a visitor who declines would still get a
+  // consent date written against an unchecked box.
   consentDateField: {
-    enabled: true,
+    enabled: false,
     name: "optin_email_dateconsented",
   },
 
@@ -392,7 +398,7 @@ export const FORM_CONFIG = {
 
     formVersion: "All In Bare Form 1.0.1",
     formEffectivityDate: "2026-12-17",
-    formVersionContext: "Optional optin_email/optin_sms consent checkboxes",
+    formVersionContext: "Optional optin_email/optin_sms consent checkboxes, no consent date stamping",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",
