@@ -444,8 +444,8 @@ export const FORM_CONFIG = {
     outputJsonField: "leadformjson",
     outputVersionField: "leadformversion",
 
-    formVersion: "Transition 1.0.4-midatest02",
-    formEffectivityDate: "2026-12-16",
+    formVersion: "Transition 1.0.6",
+    formEffectivityDate: "2026-12-17",
     formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper + first name in #c_first_name + optional optin_email/optin_sms",
 
     formSelector: "#athn_form",
