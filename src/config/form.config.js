@@ -348,9 +348,9 @@ export const FORM_CONFIG = {
     outputJsonField: "leadformjson",
     outputVersionField: "leadformversion",
 
-    formVersion: "Transition 1.0.5",
-    formEffectivityDate: "2026-12-01",
-    formVersionContext: "Consent date fields on page load + optional optin_email",
+    formVersion: "Signup Now 1.0.0",
+    formEffectivityDate: "2026-12-17",
+    formVersionContext: "Signup Now: Q1 branching + branch flags, optional optin_email/optin_sms, no consent dates",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",
