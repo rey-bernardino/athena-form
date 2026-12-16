@@ -39,8 +39,12 @@ export const FORM_CONFIG = {
     }
   ],
 
+  // Fields that may be left blank / unchecked. Covers text inputs, consent
+  // checkboxes and checkbox groups.
   optionalBlankFields: [
-    "hbform_q18_extrahelp_secondary"
+    "hbform_q18_extrahelp_secondary",
+    "optin_email",
+    "optin_sms",
   ],
 
   progressSteps: [
@@ -441,8 +445,8 @@ export const FORM_CONFIG = {
     outputVersionField: "leadformversion",
 
     formVersion: "Transition 1.0.4-midatest02",
-    formEffectivityDate: "2026-12-15",
-    formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper + first name in #c_first_name",
+    formEffectivityDate: "2026-12-16",
+    formVersionContext: "Mida waitlist test (mida_branch_101226): waitlist step instead of ChiliPiper + first name in #c_first_name + optional optin_email/optin_sms",
 
     formSelector: "#athn_form",
     stepSelector: "[step]",

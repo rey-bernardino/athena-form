@@ -143,6 +143,15 @@ export function createValidationService({
 
     if (!$hidden.length || !$checkboxes.length) return null;
 
+    // Configured optional groups pass with nothing selected.
+    const hasSelection = $hidden.toArray().some((el) => {
+      return String($(el).val() || "").trim() !== "";
+    });
+
+    if (!hasSelection && isOptionalBlankField(name, "")) {
+      return true;
+    }
+
     let isValid = false;
 
     $hidden.each(function () {
@@ -172,6 +181,15 @@ export function createValidationService({
       });
 
     if (!$consent.length) return null;
+
+    // Configured optional consent boxes pass unchecked, even untouched.
+    if (
+      !$consent.filter(":checked").length &&
+      isOptionalBlankField(name, "")
+    ) {
+      $consent.closest(".signup-input").removeClass("invalid");
+      return true;
+    }
 
     const shouldValidate = $consent.toArray().some((el) => {
       return shouldValidateField($(el));
