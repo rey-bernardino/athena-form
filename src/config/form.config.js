@@ -43,6 +43,7 @@ export const FORM_CONFIG = {
   optionalBlankFields: [
     "hbform_q18_extrahelp_secondary",
     "optin_email",
+    "optin_sms",
   ],
 
   // Hidden fields stamped on page load with the visitor's local date as
